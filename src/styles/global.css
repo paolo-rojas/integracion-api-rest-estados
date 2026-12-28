@@ -1452,3 +1452,66 @@ kbd {
     transform: translateY(0);
   }
 }
+
+/* ==== Tema claro (por defecto) ==== */
+:root {
+  --bg: #f6f3ee;
+  --bg-elev: #ffffff;
+  --bg-sidebar: #0f2a22;
+  --text: #1c1b19;
+  --text-soft: #5a5750;
+  --border: #e6e0d6;
+  --accent: #e8623c;
+  --accent-soft: #fbe7df;
+  --ok: #2f8f6b;
+  --warn: #d99b2b;
+  --err: #c0392b;
+}
+:root[data-theme='dark'] {
+  --bg: #12110f;
+  --bg-elev: #1c1a17;
+  --bg-sidebar: #08140f;
+  --text: #f3efe7;
+  --text-soft: #b8b2a6;
+  --border: #2e2a24;
+  --accent: #ff7a52;
+  --accent-soft: #3a221a;
+  --ok: #4cc79a;
+  --warn: #f0b84b;
+  --err: #ff6b5e;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background .25s ease, color .25s ease;
+}
+.theme-toggle {
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.theme-toggle:hover { opacity: .85; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    z-index: 50;
+  }
+  .app-sidebar.open { transform: translateX(0); }
+  .app-main { padding: 16px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.8rem; }
+  .page-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+}
