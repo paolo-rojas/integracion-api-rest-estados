@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
@@ -47,7 +47,7 @@ export function AppShell() {
   const queryClient = useQueryClient();
   const primerEscenario = useRef(true);
 
-  // Al cambiar el escenario del laboratorio, los datos de negocio en cachÃ© quedan
+  // Al cambiar el escenario del laboratorio, los datos de negocio en caché quedan
   // obsoletos: al volver a una vista se vuelven a pedir con el nuevo encabezado.
   useEffect(() => {
     if (primerEscenario.current) {
@@ -79,15 +79,15 @@ export function AppShell() {
   const estadoApi = salud.isPending ? 'checking' : salud.isSuccess ? 'ok' : 'down';
   const etiquetaSalud =
     estadoApi === 'checking'
-      ? 'Comprobando APIâ€¦'
+      ? 'Comprobando API…'
       : estadoApi === 'ok'
         ? 'API operativa'
-        : 'API sin conexiÃ³n';
+        : 'API sin conexión';
   const detalleSalud =
     estadoApi === 'ok' && salud.data
-      ? `v${salud.data.data.version} Â· entorno ${salud.data.data.entorno}`
+      ? `v${salud.data.data.version} · entorno ${salud.data.data.entorno}`
       : estadoApi === 'down'
-        ? 'Revisa que el servidor mock estÃ© activo'
+        ? 'Revisa que el servidor mock esté activo'
         : 'Consultando /api/salud';
 
   return (
@@ -112,7 +112,7 @@ export function AppShell() {
             type="button"
             className="icon-btn icon-btn--dark"
             onClick={() => setMenuAbierto(true)}
-            aria-label="Abrir menÃº de navegaciÃ³n"
+            aria-label="Abrir menú de navegación"
             aria-expanded={menuAbierto}
             aria-controls="navegacion-lateral"
           >
@@ -125,7 +125,7 @@ export function AppShell() {
         <button
           type="button"
           className="sidebar-overlay"
-          aria-label="Cerrar menÃº de navegaciÃ³n"
+          aria-label="Cerrar menú de navegación"
           onClick={() => setMenuAbierto(false)}
         />
       )}
@@ -147,13 +147,13 @@ export function AppShell() {
             type="button"
             className="icon-btn icon-btn--dark sidebar__close"
             onClick={() => setMenuAbierto(false)}
-            aria-label="Cerrar menÃº de navegaciÃ³n"
+            aria-label="Cerrar menú de navegación"
           >
             <X size={20} aria-hidden />
           </button>
         </div>
 
-        <nav className="sidebar__nav" aria-label="NavegaciÃ³n principal">
+        <nav className="sidebar__nav" aria-label="Navegación principal">
           <p className="sidebar__label">Espacio de trabajo</p>
           {NAV_PRINCIPAL.map((item) => {
             const Icono = item.icon;
@@ -174,13 +174,14 @@ export function AppShell() {
           <p className="sidebar__label sidebar__label--separada">Recursos</p>
           <a className="nav-link" href="/api/docs" target="_blank" rel="noreferrer">
             <BookOpen size={19} strokeWidth={1.9} aria-hidden />
-            <span>DocumentaciÃ³n API</span>
+            <span>Documentación API</span>
             <ExternalLink size={14} className="nav-link__external" aria-hidden />
           </a>
           
         </nav>
 
         <div className="sidebar__bottom">
+<ThemeToggle />
           <button
             type="button"
             className={`api-status api-status--${estadoApi}`}
@@ -206,11 +207,11 @@ export function AppShell() {
             </span>
             <span className="profile-card__text">
               <strong>Leonardo P.</strong>
-              <small>Estudiante Â· Mente 2026</small>
+              <small>Estudiante · Mente 2026</small>
             </span>
           </div>
 
-          <p className="sidebar__footnote">Entregable v1.0.0 Â· React + TypeScript</p>
+          <p className="sidebar__footnote">Entregable v1.0.0 · React + TypeScript</p>
         </div>
       </aside>
 
