@@ -1515,3 +1515,44 @@ body {
   h1 { font-size: 1.8rem; }
   .page-header { flex-direction: column; gap: 12px; align-items: flex-start; }
 }
+
+/* ==========================================================
+   TEMA OSCURO
+   ========================================================== */
+:root[data-theme='dark'] {
+  --bg: #111513;
+  --bg-deep: #0b0f0d;
+  --surface: #18201c;
+  --surface-2: #1f2a25;
+  --surface-3: #26332d;
+
+  --ink: #eef3f0;
+  --ink-soft: #c3cec8;
+  --muted: #93a19a;
+  --muted-2: #6f7d76;
+
+  --line: #2a3631;
+  --line-strong: #374540;
+
+  --brand: #2f7a5e;
+  --brand-strong: #3f9474;
+  --brand-soft: #1a2a23;
+
+  --accent: #ff7f56;
+  --accent-strong: #ff9873;
+  --accent-soft: #3a1f16;
+
+  --amber-soft: #332713;
+  --success-soft: #143026;
+  --danger-soft: #351a16;
+  --info-soft: #1a2338;
+
+  --sidebar: #0c1411;
+  --sidebar-2: #12201a;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

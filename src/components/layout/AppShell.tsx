@@ -4,7 +4,6 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BookOpen,
   ExternalLink,
-  FileJson,
   FlaskConical,
   LayoutDashboard,
   ListChecks,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useSalud } from '../../hooks/useActividades.ts';
 import { useMockScenario } from '../../api/mockScenario.ts';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 function BrandMark() {
   return (
@@ -106,6 +106,7 @@ export function AppShell() {
           </span>
         </NavLink>
         <div className="mobile-bar__actions">
+          <ThemeToggle />
           <span className={`status-dot status-dot--${estadoApi}`} title={etiquetaSalud} aria-label={etiquetaSalud} />
           <button
             type="button"
@@ -221,4 +222,5 @@ export function AppShell() {
     </div>
   );
 }
+
 

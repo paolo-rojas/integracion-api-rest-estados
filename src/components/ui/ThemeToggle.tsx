@@ -1,4 +1,5 @@
-﻿import { useTheme } from '../../hooks/useTheme';
+﻿import { Moon, Sun } from 'lucide-react';
+import { useTheme } from '../../hooks/useTheme';
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
@@ -9,9 +10,9 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
       title={isDark ? 'Modo claro' : 'Modo oscuro'}
-      className="theme-toggle"
+      className="icon-btn theme-toggle"
     >
-      {isDark ? '☀️' : '🌙'}
+      {isDark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>
   );
 }
