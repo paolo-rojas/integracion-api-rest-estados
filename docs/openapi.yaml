@@ -1,0 +1,658 @@
+openapi: 3.0.3
+info:
+  title: Mente · API de Actividades
+  version: 1.0.0
+  description: |
+    API REST mock del Panel de Actividades del Programa Formativo Mente 2026.
+    Todos los recursos se sirven bajo `/api`, los éxitos usan el sobre `{ "data": ... }`
+    y los errores usan `{ "error": { code, message, details?, requestId, timestamp } }`.
+
+    **Inyección de fallas (solo mock):** envía el encabezado `X-Mock-Scenario` con uno de
+    `error-400`, `error-401`, `error-403`, `error-404`, `error-409`, `error-422`, `error-429`,
+    `error-500`, `error-503`, `error-504`, `timeout`, `empty` o `invalid-json` para simular
+    el comportamiento correspondiente. `/api/salud`, `/api/docs` y `/api/openapi.yaml` no se ven afectados.
+servers:
+  - url: /api
+    description: Mismo origen (proxy de Vite en desarrollo o Express al servir dist/)
+tags:
+  - name: Salud
+    description: Disponibilidad del servicio
+  - name: Actividades
+    description: CRUD de actividades académicas
+  - name: Resumen
+    description: Indicadores agregados para el panel inicial
+paths:
+  /salud:
+    get:
+      tags: [Salud]
+      summary: Comprobar disponibilidad
+      operationId: obtenerSalud
+      responses:
+        '200':
+          description: El servicio está operativo
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaludRespuesta'
+  /resumen:
+    get:
+      tags: [Resumen]
+      summary: Obtener indicadores del panel
+      operationId: obtenerResumen
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      responses:
+        '200':
+          description: Totales por estado y prioridad, porcentaje de cierre y próximas actividades
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenRespuesta'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /actividades:
+    get:
+      tags: [Actividades]
+      summary: Listar actividades con filtros, orden y paginación
+      operationId: listarActividades
+      parameters:
+        - $ref: '#/components/parameters/Q'
+        - $ref: '#/components/parameters/Estado'
+        - $ref: '#/components/parameters/Prioridad'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/MockScenario'
+      responses:
+        '200':
+          description: Página de actividades. Si la página solicitada supera el total, se devuelve la última disponible.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListaActividadesRespuesta'
+        '400':
+          description: Parámetro de consulta inválido (page, pageSize, estado, prioridad o sort)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+              example:
+                error:
+                  code: PARAMETROS_INVALIDOS
+                  message: Algunos parámetros de consulta no son válidos.
+                  details:
+                    - field: page
+                      message: page debe ser un entero mayor o igual a 1.
+                  requestId: req_7f3a9c2b1d4e5061
+                  timestamp: '2026-12-28T15:04:05.000Z'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+    post:
+      tags: [Actividades]
+      summary: Crear una actividad
+      operationId: crearActividad
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActividadInput'
+            example:
+              titulo: Preparar sustentación del proyecto final
+              descripcion: Armar la demo, las diapositivas y el guion de la presentación de cinco minutos.
+              proyecto: Programa Formativo Mente 2026
+              estado: pendiente
+              prioridad: alta
+              fechaLimite: '2027-01-09'
+      responses:
+        '201':
+          description: Actividad creada
+          headers:
+            Location:
+              description: URL relativa del recurso creado
+              schema:
+                type: string
+                example: /api/actividades/act-015
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActividadRespuesta'
+        '400':
+          description: JSON mal formado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+              example:
+                error:
+                  code: JSON_INVALIDO
+                  message: El cuerpo de la solicitud no es un JSON válido.
+                  requestId: req_7f3a9c2b1d4e5061
+                  timestamp: '2026-12-28T15:04:05.000Z'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/Validacion'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /actividades/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ActividadId'
+    get:
+      tags: [Actividades]
+      summary: Obtener una actividad por id
+      operationId: obtenerActividad
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      responses:
+        '200':
+          description: Actividad encontrada
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActividadRespuesta'
+        '400':
+          $ref: '#/components/responses/IdInvalido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+    put:
+      tags: [Actividades]
+      summary: Reemplazar una actividad
+      operationId: actualizarActividad
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActividadInput'
+      responses:
+        '200':
+          description: Actividad actualizada
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActividadRespuesta'
+        '400':
+          $ref: '#/components/responses/IdInvalido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '422':
+          $ref: '#/components/responses/Validacion'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+    delete:
+      tags: [Actividades]
+      summary: Eliminar una actividad
+      operationId: eliminarActividad
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      responses:
+        '204':
+          description: Actividad eliminada (sin cuerpo)
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+        '400':
+          $ref: '#/components/responses/IdInvalido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+  /actividades/{id}/estado:
+    parameters:
+      - $ref: '#/components/parameters/ActividadId'
+    patch:
+      tags: [Actividades]
+      summary: Cambiar solo el estado de una actividad
+      operationId: cambiarEstadoActividad
+      parameters:
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CambiarEstadoInput'
+            example:
+              estado: completada
+      responses:
+        '200':
+          description: Estado actualizado
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActividadRespuesta'
+        '400':
+          $ref: '#/components/responses/IdInvalido'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '422':
+          $ref: '#/components/responses/Validacion'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/ServicioNoDisponible'
+components:
+  parameters:
+    ActividadId:
+      name: id
+      in: path
+      required: true
+      description: Identificador con formato `act-000`
+      schema:
+        type: string
+        pattern: '^act-\d{3,}$'
+        example: act-001
+    Q:
+      name: q
+      in: query
+      description: Busca en título, descripción y proyecto (sin distinguir mayúsculas)
+      schema:
+        type: string
+        maxLength: 120
+        example: pruebas
+    Estado:
+      name: estado
+      in: query
+      schema:
+        $ref: '#/components/schemas/EstadoActividad'
+    Prioridad:
+      name: prioridad
+      in: query
+      schema:
+        $ref: '#/components/schemas/PrioridadActividad'
+    Page:
+      name: page
+      in: query
+      description: Página solicitada (1-based). Si supera el total, la API devuelve la última página.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 6
+    Sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+        enum:
+          - fechaLimite:asc
+          - fechaLimite:desc
+          - titulo:asc
+          - titulo:desc
+          - creadaEn:desc
+        default: fechaLimite:asc
+    MockScenario:
+      name: X-Mock-Scenario
+      in: header
+      required: false
+      description: |
+        Escenario de falla simulado por el API mock. `timeout` espera 12 s y luego responde 504;
+        `empty` devuelve una lista vacía solo en `GET /actividades`; `invalid-json` devuelve un JSON mal formado.
+      schema:
+        type: string
+        enum:
+          - normal
+          - error-400
+          - error-401
+          - error-403
+          - error-404
+          - error-409
+          - error-422
+          - error-429
+          - error-500
+          - error-503
+          - error-504
+          - timeout
+          - empty
+          - invalid-json
+  headers:
+    RequestId:
+      description: Identificador de correlación de la solicitud (se reutiliza si el cliente lo envía)
+      schema:
+        type: string
+        example: req_7f3a9c2b1d4e5061
+  responses:
+    IdInvalido:
+      description: El identificador no cumple el formato `act-000`
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: ID_INVALIDO
+              message: El identificador debe tener el formato act-000.
+              details:
+                - field: id
+                  message: 'Formato esperado: act-000.'
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+    NoEncontrado:
+      description: La actividad solicitada no existe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: ACTIVIDAD_NO_ENCONTRADA
+              message: No existe una actividad con el identificador act-999.
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+    Conflicto:
+      description: Ya existe una actividad con el mismo título en el proyecto
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: ACTIVIDAD_DUPLICADA
+              message: Ya existe una actividad con ese título en el proyecto.
+              details:
+                - field: titulo
+                  message: Usa un título distinto dentro de este proyecto.
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+    Validacion:
+      description: Uno o más campos no cumplen las reglas de negocio
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: VALIDACION_FALLIDA
+              message: Los datos de la actividad no son válidos.
+              details:
+                - field: titulo
+                  message: El título debe tener entre 5 y 80 caracteres.
+                - field: fechaLimite
+                  message: Usa una fecha válida con formato AAAA-MM-DD.
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+    ErrorInterno:
+      description: 'Error inesperado del servidor (también simulable con `X-Mock-Scenario: error-500`)'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: ERROR_INTERNO
+              message: Ocurrió un error inesperado en el servidor.
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+    ServicioNoDisponible:
+      description: Servicio temporalmente no disponible; incluye `Retry-After` (segundos)
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            example: 2
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorRespuesta'
+          example:
+            error:
+              code: SERVICIO_NO_DISPONIBLE
+              message: El servicio no está disponible temporalmente. Intenta nuevamente.
+              requestId: req_7f3a9c2b1d4e5061
+              timestamp: '2026-12-28T15:04:05.000Z'
+  schemas:
+    EstadoActividad:
+      type: string
+      enum: [pendiente, en_progreso, completada]
+    PrioridadActividad:
+      type: string
+      enum: [alta, media, baja]
+    Actividad:
+      type: object
+      required: [id, titulo, descripcion, proyecto, estado, prioridad, fechaLimite, creadaEn, actualizadaEn]
+      properties:
+        id:
+          type: string
+          example: act-001
+        titulo:
+          type: string
+          minLength: 5
+          maxLength: 80
+          example: Integrar autenticación con el API del portal
+        descripcion:
+          type: string
+          minLength: 10
+          maxLength: 500
+        proyecto:
+          type: string
+          minLength: 3
+          maxLength: 60
+          example: Portal del Estudiante
+        estado:
+          $ref: '#/components/schemas/EstadoActividad'
+        prioridad:
+          $ref: '#/components/schemas/PrioridadActividad'
+        fechaLimite:
+          type: string
+          format: date
+          example: '2026-12-30'
+        creadaEn:
+          type: string
+          format: date-time
+        actualizadaEn:
+          type: string
+          format: date-time
+    ActividadInput:
+      type: object
+      required: [titulo, descripcion, proyecto, estado, prioridad, fechaLimite]
+      properties:
+        titulo:
+          type: string
+          minLength: 5
+          maxLength: 80
+        descripcion:
+          type: string
+          minLength: 10
+          maxLength: 500
+        proyecto:
+          type: string
+          minLength: 3
+          maxLength: 60
+        estado:
+          $ref: '#/components/schemas/EstadoActividad'
+        prioridad:
+          $ref: '#/components/schemas/PrioridadActividad'
+        fechaLimite:
+          type: string
+          format: date
+          description: Fecha calendario real en formato AAAA-MM-DD
+    CambiarEstadoInput:
+      type: object
+      required: [estado]
+      properties:
+        estado:
+          $ref: '#/components/schemas/EstadoActividad'
+    MetaPaginacion:
+      type: object
+      required: [page, pageSize, total, totalPages]
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 6
+        total:
+          type: integer
+          example: 14
+        totalPages:
+          type: integer
+          example: 3
+    ListaActividadesRespuesta:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Actividad'
+        meta:
+          $ref: '#/components/schemas/MetaPaginacion'
+    ActividadRespuesta:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Actividad'
+    Resumen:
+      type: object
+      required: [total, porEstado, porPrioridad, porcentajeCompletadas, vencenEn7Dias, proximas]
+      properties:
+        total:
+          type: integer
+          example: 14
+        porEstado:
+          type: object
+          required: [pendiente, en_progreso, completada]
+          properties:
+            pendiente:
+              type: integer
+            en_progreso:
+              type: integer
+            completada:
+              type: integer
+        porPrioridad:
+          type: object
+          required: [alta, media, baja]
+          properties:
+            alta:
+              type: integer
+            media:
+              type: integer
+            baja:
+              type: integer
+        porcentajeCompletadas:
+          type: integer
+          minimum: 0
+          maximum: 100
+        vencenEn7Dias:
+          type: integer
+          description: Actividades no completadas cuya fecha límite está entre hoy y hoy + 7 días
+        proximas:
+          type: array
+          maxItems: 4
+          description: Primeras cuatro actividades no completadas ordenadas por fecha límite
+          items:
+            $ref: '#/components/schemas/Actividad'
+    ResumenRespuesta:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Resumen'
+    Salud:
+      type: object
+      required: [status, servicio, version, entorno, timestamp]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        servicio:
+          type: string
+          example: mente-api-mock
+        version:
+          type: string
+          example: 1.0.0
+        entorno:
+          type: string
+          enum: [mock]
+        timestamp:
+          type: string
+          format: date-time
+    SaludRespuesta:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Salud'
+    ErrorDetalle:
+      type: object
+      required: [field, message]
+      properties:
+        field:
+          type: string
+          example: titulo
+        message:
+          type: string
+          example: El título debe tener entre 5 y 80 caracteres.
+    ErrorRespuesta:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId, timestamp]
+          properties:
+            code:
+              type: string
+              example: VALIDACION_FALLIDA
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/ErrorDetalle'
+            requestId:
+              type: string
+              example: req_7f3a9c2b1d4e5061
+            timestamp:
+              type: string
+              format: date-time

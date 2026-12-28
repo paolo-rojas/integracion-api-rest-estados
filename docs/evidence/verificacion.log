@@ -1,0 +1,776 @@
+
+> integracion-api-rest-estados@1.0.0 verify
+> npm run typecheck && npm run test && npm run build
+
+
+> integracion-api-rest-estados@1.0.0 typecheck
+> tsc --noEmit
+
+
+> integracion-api-rest-estados@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/integracion-api-rest-estados
+
+ ❯ tests/ui/estados.test.tsx (10 tests | 1 failed) 3767ms
+   ❯ UI · estados loading, error y empty (10)
+     × muestra el skeleton de carga y luego el resumen con datos reales de la API 2251ms
+ ❯ tests/ui/flujos.test.tsx (5 tests | 1 failed) 13882ms
+   ❯ UI · flujos funcionales contra la API real (5)
+     × pagina, filtra por estado, busca con debounce y limpia filtros 1731ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ui/estados.test.tsx > UI · estados loading, error y empty > muestra el skeleton de carga y luego el resumen con datos reales de la API
+TestingLibraryElementError: Unable to find an element with the text: Total. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#contenido-principal"[39m
+      [36m>[39m
+        [0mSaltar al contenido principal[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mobile-bar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-current[39m=[32m"page"[39m
+          [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+          [33mclass[39m=[32m"brand brand--mobile active"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"brand__mark"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"34"[39m
+              [33mviewBox[39m=[32m"0 0 48 48"[39m
+              [33mwidth[39m=[32m"34"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#F6F1E7"[39m
+                [33mheight[39m=[32m"48"[39m
+                [33mrx[39m=[32m"13"[39m
+                [33mwidth[39m=[32m"48"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                [33mstroke[39m=[32m"#13231d"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"4.2"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"37"[39m
+                [33mcy[39m=[32m"34"[39m
+                [33mfill[39m=[32m"#F0784D"[39m
+                [33mr[39m=[32m"3.2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand__text"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mMente[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mPrograma Formativo 2026[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mobile-bar__actions"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-label[39m=[32m"API sin conexión"[39m
+            [33mclass[39m=[32m"status-dot status-dot--down"[39m
+            [33mtitle[39m=[32m"API sin conexión"[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"navegacion-lateral"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-label[39m=[32m"Abrir menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-menu"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"22"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"22"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 5h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 12h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 19h16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Barra lateral"[39m
+        [33mclass[39m=[32m"sidebar "[39m
+        [33mid[39m=[32m"navegacion-lateral"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sidebar__top"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+            [33mclass[39m=[32m"brand active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"brand__mark"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"34"[39m
+                [33mviewBox[39m=[32m"0 0 48 48"[39m
+                [33mwidth[39m=[32m"34"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mfill[39m=[32m"#F6F1E7"[39m
+                  [33mheight[39m=[32m"48"[39m
+                  [33mrx[39m=[32m"13"[39m
+                  [33mwidth[39m=[32m"48"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                  [33mstroke[39m=[32m"#13231d"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"4.2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"37"[39m
+                  [33mcy[39m=[32m"34"[39m
+                  [33mfill[39m=[32m"#F0784D"[39m
+                  [33mr[39m=[32m"3.2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mMente[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mPrograma Formativo 2026[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Cerrar menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark sidebar__close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-x"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+      ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#contenido-principal"[39m
+      [36m>[39m
+        [0mSaltar al contenido principal[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mobile-bar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-current[39m=[32m"page"[39m
+          [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+          [33mclass[39m=[32m"brand brand--mobile active"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"brand__mark"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"34"[39m
+              [33mviewBox[39m=[32m"0 0 48 48"[39m
+              [33mwidth[39m=[32m"34"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#F6F1E7"[39m
+                [33mheight[39m=[32m"48"[39m
+                [33mrx[39m=[32m"13"[39m
+                [33mwidth[39m=[32m"48"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                [33mstroke[39m=[32m"#13231d"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"4.2"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"37"[39m
+                [33mcy[39m=[32m"34"[39m
+                [33mfill[39m=[32m"#F0784D"[39m
+                [33mr[39m=[32m"3.2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand__text"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mMente[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mPrograma Formativo 2026[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mobile-bar__actions"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-label[39m=[32m"API sin conexión"[39m
+            [33mclass[39m=[32m"status-dot status-dot--down"[39m
+            [33mtitle[39m=[32m"API sin conexión"[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"navegacion-lateral"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-label[39m=[32m"Abrir menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-menu"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"22"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"22"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 5h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 12h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 19h16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Barra lateral"[39m
+        [33mclass[39m=[32m"sidebar "[39m
+        [33mid[39m=[32m"navegacion-lateral"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sidebar__top"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+            [33mclass[39m=[32m"brand active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"brand__mark"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"34"[39m
+                [33mviewBox[39m=[32m"0 0 48 48"[39m
+                [33mwidth[39m=[32m"34"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mfill[39m=[32m"#F6F1E7"[39m
+                  [33mheight[39m=[32m"48"[39m
+                  [33mrx[39m=[32m"13"[39m
+                  [33mwidth[39m=[32m"48"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                  [33mstroke[39m=[32m"#13231d"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"4.2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"37"[39m
+                  [33mcy[39m=[32m"34"[39m
+                  [33mfill[39m=[32m"#F0784D"[39m
+                  [33mr[39m=[32m"3.2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mMente[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mPrograma Formativo 2026[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Cerrar menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark sidebar__close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-x"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+      ...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/ui/estados.test.tsx:34:25
+     32|
+     33|     expect(await screen.findByRole('heading', { name: /Tu programa, de…
+     34|     expect(await screen.findByText('Total')).toBeInTheDocument();
+       |                         ^
+     35|     expect(screen.getByText('14')).toBeInTheDocument();
+     36|     expect(screen.getByText('21%')).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ui/flujos.test.tsx > UI · flujos funcionales contra la API real > pagina, filtra por estado, busca con debounce y limpia filtros
+TestingLibraryElementError: Unable to find an element with the text: Integrar autenticación con el API del portal. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#contenido-principal"[39m
+      [36m>[39m
+        [0mSaltar al contenido principal[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mobile-bar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+          [33mclass[39m=[32m"brand brand--mobile"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"brand__mark"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"34"[39m
+              [33mviewBox[39m=[32m"0 0 48 48"[39m
+              [33mwidth[39m=[32m"34"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#F6F1E7"[39m
+                [33mheight[39m=[32m"48"[39m
+                [33mrx[39m=[32m"13"[39m
+                [33mwidth[39m=[32m"48"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                [33mstroke[39m=[32m"#13231d"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"4.2"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"37"[39m
+                [33mcy[39m=[32m"34"[39m
+                [33mfill[39m=[32m"#F0784D"[39m
+                [33mr[39m=[32m"3.2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand__text"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mMente[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mPrograma Formativo 2026[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mobile-bar__actions"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-label[39m=[32m"Comprobando API…"[39m
+            [33mclass[39m=[32m"status-dot status-dot--checking"[39m
+            [33mtitle[39m=[32m"Comprobando API…"[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"navegacion-lateral"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-label[39m=[32m"Abrir menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-menu"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"22"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"22"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 5h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 12h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 19h16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Barra lateral"[39m
+        [33mclass[39m=[32m"sidebar "[39m
+        [33mid[39m=[32m"navegacion-lateral"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sidebar__top"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"brand__mark"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"34"[39m
+                [33mviewBox[39m=[32m"0 0 48 48"[39m
+                [33mwidth[39m=[32m"34"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mfill[39m=[32m"#F6F1E7"[39m
+                  [33mheight[39m=[32m"48"[39m
+                  [33mrx[39m=[32m"13"[39m
+                  [33mwidth[39m=[32m"48"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                  [33mstroke[39m=[32m"#13231d"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"4.2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"37"[39m
+                  [33mcy[39m=[32m"34"[39m
+                  [33mfill[39m=[32m"#F0784D"[39m
+                  [33mr[39m=[32m"3.2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mMente[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mPrograma Formativo 2026[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Cerrar menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark sidebar__close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-x"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+     ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"app-shell"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"skip-link"[39m
+        [33mhref[39m=[32m"#contenido-principal"[39m
+      [36m>[39m
+        [0mSaltar al contenido principal[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"mobile-bar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+          [33mclass[39m=[32m"brand brand--mobile"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"brand__mark"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"34"[39m
+              [33mviewBox[39m=[32m"0 0 48 48"[39m
+              [33mwidth[39m=[32m"34"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mfill[39m=[32m"#F6F1E7"[39m
+                [33mheight[39m=[32m"48"[39m
+                [33mrx[39m=[32m"13"[39m
+                [33mwidth[39m=[32m"48"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                [33mstroke[39m=[32m"#13231d"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"4.2"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"37"[39m
+                [33mcy[39m=[32m"34"[39m
+                [33mfill[39m=[32m"#F0784D"[39m
+                [33mr[39m=[32m"3.2"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand__text"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0mMente[0m
+            [36m</strong>[39m
+            [36m<small>[39m
+              [0mPrograma Formativo 2026[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"mobile-bar__actions"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-label[39m=[32m"Comprobando API…"[39m
+            [33mclass[39m=[32m"status-dot status-dot--checking"[39m
+            [33mtitle[39m=[32m"Comprobando API…"[39m
+          [36m/>[39m
+          [36m<button[39m
+            [33maria-controls[39m=[32m"navegacion-lateral"[39m
+            [33maria-expanded[39m=[32m"false"[39m
+            [33maria-label[39m=[32m"Abrir menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-menu"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"22"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"22"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 5h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 12h16"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M4 19h16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"Barra lateral"[39m
+        [33mclass[39m=[32m"sidebar "[39m
+        [33mid[39m=[32m"navegacion-lateral"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"sidebar__top"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33maria-label[39m=[32m"Mente, ir al resumen"[39m
+            [33mclass[39m=[32m"brand"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"brand__mark"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"34"[39m
+                [33mviewBox[39m=[32m"0 0 48 48"[39m
+                [33mwidth[39m=[32m"34"[39m
+              [36m>[39m
+                [36m<rect[39m
+                  [33mfill[39m=[32m"#F6F1E7"[39m
+                  [33mheight[39m=[32m"48"[39m
+                  [33mrx[39m=[32m"13"[39m
+                  [33mwidth[39m=[32m"48"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M11 34V15.5c0-1.1 1.3-1.6 2-.7L25 28.4l11-13.6c.7-.9 2-.4 2 .7V34"[39m
+                  [33mstroke[39m=[32m"#13231d"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"4.2"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"37"[39m
+                  [33mcy[39m=[32m"34"[39m
+                  [33mfill[39m=[32m"#F0784D"[39m
+                  [33mr[39m=[32m"3.2"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand__text"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mMente[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0mPrograma Formativo 2026[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Cerrar menú de navegación"[39m
+            [33mclass[39m=[32m"icon-btn icon-btn--dark sidebar__close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-x"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+     ...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/ui/flujos.test.tsx:71:25
+     69|     const { usuario } = renderApp('/actividades');
+     70|
+     71|     expect(await screen.findByText('Integrar autenticación con el API …
+       |                         ^
+     72|     expect(screen.getAllByRole('article')).toHaveLength(6);
+     73|     expect(screen.getByText(/Mostrando/)).toHaveTextContent('Mostrando…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 85 passed (87)
+   Start at  17:47:15
+   Duration  30.25s (environment 48%, tests 22%, setup 19%, import 9%, worker 1%, transform 1%)
+
+
+> integracion-api-rest-estados@1.0.0 e2e
+> playwright test
+
+
+Running 13 tests using 1 worker
+
+  ok  1 [chrome] › tests\e2e\app.spec.ts:4:3 › Mente · flujos E2E sobre el build de producción › resumen con datos reales, salud de la API y navegación al listado (1.7s)
+  ok  2 [chrome] › tests\e2e\app.spec.ts:27:3 › Mente · flujos E2E sobre el build de producción › ciclo completo: crear, editar, cambiar estado y eliminar desde el navegador (3.2s)
+  ok  3 [chrome] › tests\e2e\app.spec.ts:82:3 › Mente · flujos E2E sobre el build de producción › el escenario de falla del laboratorio aplica a toda la app y se revierte a normal (3.0s)
+  ok  4 [chrome] › tests\e2e\app.spec.ts:122:3 › Mente · flujos E2E sobre el build de producción › enlaces profundos, actividad inexistente y ruta SPA desconocida (1.9s)
+  ok  5 [chrome] › tests\e2e\evidencia.spec.ts:36:3 › Evidencia visual · estados loading, error, empty y éxito › resumen: skeleton de carga y luego datos reales (1.7s)
+  ok  6 [chrome] › tests\e2e\evidencia.spec.ts:57:3 › Evidencia visual · estados loading, error, empty y éxito › listado: skeleton de carga y luego primera página con datos (1.2s)
+  ok  7 [chrome] › tests\e2e\evidencia.spec.ts:79:3 › Evidencia visual · estados loading, error, empty y éxito › error HTTP 500: mensaje, código, requestId y reintento manual (1.1s)
+  ok  8 [chrome] › tests\e2e\evidencia.spec.ts:96:3 › Evidencia visual · estados loading, error, empty y éxito › empty: colección vacía con mensaje explicativo y llamada a la acción (1.1s)
+  ok  9 [chrome] › tests\e2e\evidencia.spec.ts:108:3 › Evidencia visual · estados loading, error, empty y éxito › timeout: el cliente corta a los 8 s y muestra TIEMPO_AGOTADO con reintento (9.3s)
+  ok 10 [chrome] › tests\e2e\evidencia.spec.ts:126:3 › Evidencia visual · estados loading, error, empty y éxito › detalle de actividad con ficha, estado y acciones (889ms)
+  ok 11 [chrome] › tests\e2e\evidencia.spec.ts:137:3 › Evidencia visual · estados loading, error, empty y éxito › laboratorio: tres escenarios ejecutados, vista previa y registro de solicitudes (1.9s)
+  ok 12 [chrome] › tests\e2e\evidencia.spec.ts:174:3 › Evidencia visual · estados loading, error, empty y éxito › documentación interactiva: Swagger UI sirve el contrato OpenAPI (1.2s)
+  ok 13 [chrome] › tests\e2e\evidencia.spec.ts:185:3 › Evidencia visual · estados loading, error, empty y éxito › responsive: listado en viewport móvil (682ms)
+
+  13 passed (36.5s)

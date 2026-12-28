@@ -1,0 +1,64 @@
+Mente · Evidencia de solicitudes a la API mock
+Generado: 2026-12-28T18:20:15.594Z
+Servidor: http://127.0.0.1:63727 · latencia=0 ms · timeout de falla=400 ms · timeout de cliente=150 ms
+Resultado: 35/35 casos cumplen
+
+#01 [CUMPLE] 2026-12-28T18:20:15.332Z GET    /api/salud [X-Mock-Scenario: error-500] -> 200 · exito · code=— · 33 ms · 126 B · requestId=req_smoke_01
+#02 [CUMPLE] 2026-12-28T18:20:15.337Z GET    /api/openapi.yaml [X-Mock-Scenario: error-500] -> 200 · exito · code=— · 5 ms · 20738 B · requestId=req_smoke_02
+#03 [CUMPLE] 2026-12-28T18:20:15.341Z GET    /api/docs/ [X-Mock-Scenario: error-500] -> 200 · exito · code=— · 4 ms · 3183 B · requestId=req_smoke_03
+#04 [CUMPLE] 2026-12-28T18:20:15.361Z GET    /api/resumen -> 200 · exito · code=— · 20 ms · 1755 B · requestId=req_smoke_04
+#05 [CUMPLE] 2026-12-28T18:20:15.364Z GET    /api/actividades?page=1&pageSize=6&sort=fechaLimite:asc -> 200 · exito · code=— · 3 ms · 2435 B · requestId=req_smoke_05
+#06 [CUMPLE] 2026-12-28T18:20:15.367Z GET    /api/actividades?q=api&estado=pendiente&prioridad=alta&page=1&pageSize=10&sort=titulo:asc -> 200 · exito · code=— · 2 ms · 472 B · requestId=req_smoke_06
+#07 [CUMPLE] 2026-12-28T18:20:15.369Z GET    /api/actividades?page=2&pageSize=5 -> 200 · exito · code=— · 2 ms · 2061 B · requestId=req_smoke_07
+#08 [CUMPLE] 2026-12-28T18:20:15.371Z GET    /api/actividades?page=0&pageSize=999&sort=invalido&estado=desconocido -> 400 · error-http · code=PARAMETROS_INVALIDOS · 2 ms · 547 B · requestId=req_smoke_08
+        mensaje: Algunos parámetros de consulta no son válidos.
+#09 [CUMPLE] 2026-12-28T18:20:15.374Z GET    /api/actividades/act-001 -> 200 · exito · code=— · 2 ms · 411 B · requestId=req_smoke_09
+#10 [CUMPLE] 2026-12-28T18:20:15.376Z GET    /api/actividades/123 -> 400 · error-http · code=ID_INVALIDO · 2 ms · 224 B · requestId=req_smoke_10
+        mensaje: El identificador debe tener el formato act-000.
+#11 [CUMPLE] 2026-12-28T18:20:15.378Z GET    /api/actividades/act-999 -> 404 · error-http · code=ACTIVIDAD_NO_ENCONTRADA · 1 ms · 176 B · requestId=req_smoke_11
+        mensaje: No existe una actividad con el identificador act-999.
+#12 [CUMPLE] 2026-12-28T18:20:15.398Z POST   /api/actividades -> 201 · exito · code=— · 20 ms · 364 B · requestId=req_smoke_12
+#13 [CUMPLE] 2026-12-28T18:20:15.400Z POST   /api/actividades -> 409 · error-http · code=ACTIVIDAD_DUPLICADA · 2 ms · 266 B · requestId=req_smoke_13
+        mensaje: Ya existe una actividad con ese título en el proyecto.
+#14 [CUMPLE] 2026-12-28T18:20:15.401Z POST   /api/actividades -> 422 · error-http · code=VALIDACION_FALLIDA · 1 ms · 586 B · requestId=req_smoke_14
+        mensaje: Los datos de la actividad no son válidos.
+#15 [CUMPLE] 2026-12-28T18:20:15.404Z POST   /api/actividades -> 400 · error-http · code=JSON_INVALIDO · 3 ms · 161 B · requestId=req_smoke_15
+        mensaje: El cuerpo de la solicitud no es un JSON válido.
+#16 [CUMPLE] 2026-12-28T18:20:15.406Z PUT    /api/actividades/act-015 -> 200 · exito · code=— · 2 ms · 379 B · requestId=req_smoke_16
+#17 [CUMPLE] 2026-12-28T18:20:15.407Z PUT    /api/actividades/act-015 -> 422 · error-http · code=VALIDACION_FALLIDA · 1 ms · 680 B · requestId=req_smoke_17
+        mensaje: Los datos de la actividad no son válidos.
+#18 [CUMPLE] 2026-12-28T18:20:15.409Z PATCH  /api/actividades/act-015/estado -> 200 · exito · code=— · 2 ms · 378 B · requestId=req_smoke_18
+#19 [CUMPLE] 2026-12-28T18:20:15.411Z PATCH  /api/actividades/act-015/estado -> 422 · error-http · code=VALIDACION_FALLIDA · 1 ms · 256 B · requestId=req_smoke_19
+        mensaje: El estado enviado no es válido.
+#20 [CUMPLE] 2026-12-28T18:20:15.412Z DELETE /api/actividades/act-015 -> 204 · exito · code=— · 1 ms · 0 B · requestId=req_smoke_20
+#21 [CUMPLE] 2026-12-28T18:20:15.413Z GET    /api/actividades/act-015 -> 404 · error-http · code=ACTIVIDAD_NO_ENCONTRADA · 1 ms · 176 B · requestId=req_smoke_21
+        mensaje: No existe una actividad con el identificador act-015.
+#22 [CUMPLE] 2026-12-28T18:20:15.415Z GET    /api/actividades [X-Mock-Scenario: error-400] -> 400 · error-http · code=SOLICITUD_INVALIDA · 2 ms · 163 B · requestId=req_smoke_22
+        mensaje: La solicitud contiene parámetros inválidos.
+#23 [CUMPLE] 2026-12-28T18:20:15.416Z GET    /api/actividades [X-Mock-Scenario: error-401] -> 401 · error-http · code=NO_AUTORIZADO · 1 ms · 164 B · requestId=req_smoke_23
+        mensaje: Necesitas autenticarte para acceder a este recurso.
+#24 [CUMPLE] 2026-12-28T18:20:15.417Z GET    /api/actividades [X-Mock-Scenario: error-403] -> 403 · error-http · code=PROHIBIDO · 1 ms · 155 B · requestId=req_smoke_24
+        mensaje: No tienes permisos para realizar esta acción.
+#25 [CUMPLE] 2026-12-28T18:20:15.419Z GET    /api/actividades [X-Mock-Scenario: error-404] -> 404 · error-http · code=RECURSO_NO_ENCONTRADO · 1 ms · 153 B · requestId=req_smoke_25
+        mensaje: El recurso solicitado no existe.
+#26 [CUMPLE] 2026-12-28T18:20:15.420Z GET    /api/actividades [X-Mock-Scenario: error-409] -> 409 · error-http · code=CONFLICTO · 1 ms · 174 B · requestId=req_smoke_26
+        mensaje: La solicitud entra en conflicto con el estado actual del recurso.
+#27 [CUMPLE] 2026-12-28T18:20:15.421Z GET    /api/actividades [X-Mock-Scenario: error-422] -> 422 · error-http · code=VALIDACION_FALLIDA · 1 ms · 243 B · requestId=req_smoke_27
+        mensaje: Los datos enviados no son válidos.
+#28 [CUMPLE] 2026-12-28T18:20:15.422Z GET    /api/actividades [X-Mock-Scenario: error-429] -> 429 · error-http · code=DEMASIADAS_SOLICITUDES · 1 ms · 196 B · requestId=req_smoke_28 · Retry-After=2
+        mensaje: Has realizado demasiadas solicitudes. Intenta nuevamente en unos segundos.
+#29 [CUMPLE] 2026-12-28T18:20:15.423Z GET    /api/actividades [X-Mock-Scenario: error-500] -> 500 · error-http · code=ERROR_INTERNO · 1 ms · 157 B · requestId=req_smoke_29
+        mensaje: Ocurrió un error inesperado en el servidor.
+#30 [CUMPLE] 2026-12-28T18:20:15.424Z GET    /api/actividades [X-Mock-Scenario: error-503] -> 503 · error-http · code=SERVICIO_NO_DISPONIBLE · 1 ms · 188 B · requestId=req_smoke_30 · Retry-After=2
+        mensaje: El servicio no está disponible temporalmente. Intenta nuevamente.
+#31 [CUMPLE] 2026-12-28T18:20:15.425Z GET    /api/actividades [X-Mock-Scenario: error-504] -> 504 · error-http · code=TIEMPO_AGOTADO · 1 ms · 156 B · requestId=req_smoke_31
+        mensaje: El servidor tardó demasiado en responder.
+#32 [CUMPLE] 2026-12-28T18:20:15.588Z GET    /api/resumen [X-Mock-Scenario: timeout] -> sin respuesta · timeout · code=TIEMPO_AGOTADO · 163 ms · 0 B · requestId=req_smoke_32
+        mensaje: La solicitud superó el tiempo máximo de espera configurado en el cliente.
+#33 [CUMPLE] 2026-12-28T18:20:15.591Z GET    /api/actividades [X-Mock-Scenario: invalid-json] -> 200 · json-invalido · code=RESPUESTA_INVALIDA · 3 ms · 54 B · requestId=req_smoke_33
+        mensaje: La respuesta 2xx declara JSON pero su cuerpo no se puede interpretar.
+#34 [CUMPLE] 2026-12-28T18:20:15.593Z GET    /api/actividades [X-Mock-Scenario: empty] -> 200 · exito · code=— · 2 ms · 67 B · requestId=req_smoke_34
+#35 [CUMPLE] 2026-12-28T18:20:15.594Z GET    /api/inexistente -> 404 · error-http · code=RUTA_NO_ENCONTRADA · 1 ms · 157 B · requestId=req_smoke_35
+        mensaje: No existe la ruta GET /api/inexistente.
+
+Leyenda: exito = 2xx con cuerpo válido; error-http = 4xx/5xx con sobre { error }; timeout = el cliente abortó la solicitud; json-invalido = 2xx con JSON corrupto; error-red = fallo de conexión.
